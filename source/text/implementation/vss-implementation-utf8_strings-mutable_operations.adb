@@ -560,7 +560,8 @@ package body VSS.Implementation.UTF8_Strings.Mutable_Operations is
 
          Offset.Index_Offset := @ + Item.Length;
          Offset.UTF8_Offset  := @ + Item.Size;
-         Offset.UTF16_Offset := @ + UTF16_Size (Item_Storage);
+         Offset.UTF16_Offset :=
+           @ + UTF16_Size (Item_Storage (0 .. Item.Size - 1));
       end;
    end Insert;
 

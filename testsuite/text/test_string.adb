@@ -7,6 +7,7 @@
 with VSS.Strings.Character_Iterators;
 with VSS.Strings.Line_Iterators;
 with VSS.String_Vectors;
+with VSS.Unicode;
 
 with Test_Support;
 
@@ -54,6 +55,8 @@ procedure Test_String is
    ------------------
 
    procedure Test_Prepend is
+      use type VSS.Unicode.UTF16_Code_Unit_Index;
+
       Single : constant Wide_Wide_String := ".";
       Short  : constant Wide_Wide_String := "1234567890";
       Long   : constant Wide_Wide_String := "abcdefghijklmnopqrstuvwxyz";
@@ -106,8 +109,17 @@ procedure Test_String is
       Test_Support.Assert (S = VSS.Strings.To_Virtual_String (' ' & Long));
 
       S := "x";
-      S.Prepend ("𐌈");
-      Test_Support.Assert (S = "𐌈x");
+
+      declare
+         Cursor :
+           constant VSS.Strings.Character_Iterators.Character_Iterator :=
+             S.At_First_Character;
+
+      begin
+         S.Prepend ("𐌈");
+         Test_Support.Assert (S = "𐌈x");
+         Test_Support.Assert (Cursor.First_UTF16_Offset = 2);
+      end;
    end Test_Prepend;
 
    procedure Test_Put_Image is separate;
