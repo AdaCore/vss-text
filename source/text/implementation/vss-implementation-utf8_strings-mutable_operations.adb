@@ -512,7 +512,7 @@ package body VSS.Implementation.UTF8_Strings.Mutable_Operations is
                   --  4x code units sequence
                   --  => 2x UTF16 code units sequence
 
-                  Position := @ + 3;
+                  Position := @ + 4;
                   Result   := @ + 2;
                when others =>
                   raise Program_Error;

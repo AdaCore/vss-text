@@ -104,6 +104,10 @@ procedure Test_String is
       S.Prepend (VSS.Strings.To_Virtual_String (Long));
       S.Prepend (' ');
       Test_Support.Assert (S = VSS.Strings.To_Virtual_String (' ' & Long));
+
+      S := "x";
+      S.Prepend ("𐌈");
+      Test_Support.Assert (S = "𐌈x");
    end Test_Prepend;
 
    procedure Test_Put_Image is separate;
