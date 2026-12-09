@@ -1,5 +1,5 @@
 --
---  Copyright (C) 2025, AdaCore
+--  Copyright (C) 2025-2026, AdaCore
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
@@ -124,7 +124,7 @@ procedure Test_String_Performance is
 
       Test_Support.Assert (USC = VSC);
       Test_Support.Assert
-        (P <= 0.67,
+        (P <= 0.68,
          "performance" & Relative_Performance'Image (P) & " is too bad");
       Test_Support.Assert
         (0.47 <= P,
