@@ -512,7 +512,7 @@ package body VSS.Implementation.UTF8_Strings.Mutable_Operations is
                   --  4x code units sequence
                   --  => 2x UTF16 code units sequence
 
-                  Position := @ + 3;
+                  Position := @ + 4;
                   Result   := @ + 2;
                when others =>
                   raise Program_Error;
@@ -560,7 +560,8 @@ package body VSS.Implementation.UTF8_Strings.Mutable_Operations is
 
          Offset.Index_Offset := @ + Item.Length;
          Offset.UTF8_Offset  := @ + Item.Size;
-         Offset.UTF16_Offset := @ + UTF16_Size (Item_Storage);
+         Offset.UTF16_Offset :=
+           @ + UTF16_Size (Item_Storage (0 .. Item.Size - 1));
       end;
    end Insert;
 
